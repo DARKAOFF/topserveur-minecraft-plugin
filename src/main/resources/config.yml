@@ -1,0 +1,33 @@
+api:
+  base-url: "https://topserveur.fr"
+  server-token: "CHANGE_ME"
+
+links:
+  # Paramètre %slug% remplacé par l'identifiant de votre serveur.
+  vote: "https://topserveur.fr/vote/%slug%"
+  # Optionnel: laissez vide pour forcer le remplacement à "server" dans le lien.
+  # Exemple: "mon-serveur"
+  server-slug: ""
+
+polling:
+  interval-seconds: 45
+  batch-size: 20
+
+rewards:
+  auto-redeem: true
+  command-cooldown-minutes: 1
+  notify-on-join: true
+  # Commandes exécutées pour chaque vote validé.
+  # Placez votre commande à la place de "give {player} diamond 64"
+  # Le placeholder {player} et %player% sont remplacés par le nom du joueur.
+  commands:
+    - "say Récompense vote accordée à {player}"
+
+api:
+  request-timeout-ms: 9000
+
+storage:
+  max-tracked-votes: 2000
+
+logging:
+  verbose: false

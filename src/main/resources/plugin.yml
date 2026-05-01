@@ -1,0 +1,20 @@
+name: TopServeurMinecraft
+version: 1.0.0
+main: com.topserveur.minecraft.TopServeurPlugin
+description: "TopServeur vote reward plugin for Paper / Spigot / Purpur."
+api-version: "1.20"
+author: "TopServeur"
+
+commands:
+  vote:
+    description: "Affiche le lien de vote et permet de réclamer ses récompenses"
+    usage: "/vote [claim|info]"
+    permission: topserveur.vote
+
+permissions:
+  topserveur.vote:
+    description: "Permet l'utilisation de /vote"
+    default: true
+  topserveur.admin:
+    description: "Permet la configuration de debug/administration"
+    default: op

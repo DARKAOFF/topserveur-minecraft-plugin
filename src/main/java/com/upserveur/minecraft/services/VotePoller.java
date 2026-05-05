@@ -1,26 +1,26 @@
-package com.topserveur.minecraft.services;
+package com.upserveur.minecraft.services;
 
-import com.topserveur.minecraft.TopServeurPlugin;
-import com.topserveur.minecraft.api.TopServeurApiClient;
-import com.topserveur.minecraft.api.dto.VoteRecord;
-import com.topserveur.minecraft.config.PluginConfig;
-import com.topserveur.minecraft.storage.PluginStorage;
+import com.upserveur.minecraft.UpServeurPlugin;
+import com.upserveur.minecraft.api.UpServeurApiClient;
+import com.upserveur.minecraft.api.dto.VoteRecord;
+import com.upserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.storage.PluginStorage;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.bukkit.Bukkit;
 
 public final class VotePoller {
-  private final TopServeurPlugin plugin;
+  private final UpServeurPlugin plugin;
   private final PluginConfig config;
-  private final TopServeurApiClient apiClient;
+  private final UpServeurApiClient apiClient;
   private final PluginStorage storage;
   private final RewardService rewardService;
   private int taskId = -1;
 
   public VotePoller(
-    TopServeurPlugin plugin,
+    UpServeurPlugin plugin,
     PluginConfig config,
-    TopServeurApiClient apiClient,
+    UpServeurApiClient apiClient,
     PluginStorage storage,
     RewardService rewardService
   ) {
@@ -55,7 +55,7 @@ public final class VotePoller {
 
   private void poll() {
     if (!apiClient.hasConfiguredToken()) {
-      plugin.getLogger().warning("TopServeur: token manquant, poll ignoré.");
+      plugin.getLogger().warning("UpServeur: token manquant, poll ignoré.");
       return;
     }
     List<VoteRecord> votes = apiClient.fetchRecentVotes(Math.max(1, config.getPollBatchSize()));

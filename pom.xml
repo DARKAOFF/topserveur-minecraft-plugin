@@ -5,13 +5,13 @@
   https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.topserveur</groupId>
-  <artifactId>topserveur-minecraft-plugin</artifactId>
+  <groupId>com.upserveur</groupId>
+  <artifactId>upserveur-minecraft-plugin</artifactId>
   <version>1.0.0</version>
   <packaging>jar</packaging>
 
-  <name>topserveur-minecraft-plugin</name>
-  <description>Top Serveur vote reward plugin for Paper/Spigot/Purpur</description>
+  <name>upserveur-minecraft-plugin</name>
+  <description>UpServeur vote reward plugin for Paper/Spigot/Purpur</description>
 
   <properties>
     <java.version>17</java.version>

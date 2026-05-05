@@ -1,10 +1,10 @@
 api:
-  base-url: "https://topserveur.fr"
+  base-url: "https://upserveur.fr"
   server-token: "CHANGE_ME"
 
 links:
   # Paramètre %slug% remplacé par l'identifiant de votre serveur.
-  vote: "https://topserveur.fr/vote/%slug%"
+  vote: "https://upserveur.fr/vote/%slug%"
   # Optionnel: laissez vide pour forcer le remplacement à "server" dans le lien.
   # Exemple: "mon-serveur"
   server-slug: ""

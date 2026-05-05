@@ -1,20 +1,22 @@
-package com.topserveur.minecraft;
+package com.upserveur.minecraft;
 
-import com.topserveur.minecraft.api.TopServeurApiClient;
-import com.topserveur.minecraft.commands.VoteCommand;
-import com.topserveur.minecraft.config.PluginConfig;
-import com.topserveur.minecraft.listeners.PlayerJoinListener;
-import com.topserveur.minecraft.rewards.RewardManager;
-import com.topserveur.minecraft.services.RewardService;
-import com.topserveur.minecraft.services.VotePoller;
-import com.topserveur.minecraft.storage.PluginStorage;
+import com.upserveur.minecraft.api.UpServeurApiClient;
+import com.upserveur.minecraft.commands.VoteCommand;
+import com.upserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.listeners.PlayerJoinListener;
+import com.upserveur.minecraft.rewards.RewardManager;
+import com.upserveur.minecraft.services.RewardService;
+import com.upserveur.minecraft.services.VotePoller;
+import com.upserveur.minecraft.storage.PluginStorage;
 import org.bukkit.ChatColor;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class TopServeurPlugin extends JavaPlugin {
+public final class UpServeurPlugin extends JavaPlugin {
+  private static final String ADMIN_PERMISSION = "upserveur.admin";
+  private static final String LEGACY_ADMIN_PERMISSION = "topserveur.admin";
   private PluginConfig config;
   private PluginStorage storage;
-  private TopServeurApiClient apiClient;
+  private UpServeurApiClient apiClient;
   private RewardService rewardService;
   private RewardManager rewardManager;
   private VotePoller votePoller;
@@ -25,7 +27,7 @@ public final class TopServeurPlugin extends JavaPlugin {
     storage = new PluginStorage(this, config);
     storage.load();
 
-    apiClient = new TopServeurApiClient(this, config);
+    apiClient = new UpServeurApiClient(this, config);
     rewardManager = new RewardManager(this, config);
     rewardService = new RewardService(this, config, apiClient, storage, rewardManager);
     votePoller = new VotePoller(this, config, apiClient, storage, rewardService);
@@ -34,7 +36,7 @@ public final class TopServeurPlugin extends JavaPlugin {
     registerListeners();
     votePoller.start();
 
-    getLogger().info("TopServeur vote plugin activé.");
+    getLogger().info("UpServeur vote plugin activé.");
     if (!config.hasToken()) {
       getLogger().warning("Aucun token serveur configuré. Configure api.server-token dans config.yml.");
     }
@@ -74,7 +76,9 @@ public final class TopServeurPlugin extends JavaPlugin {
 
   public void broadcastAdmin(String message) {
     getServer().getOnlinePlayers().stream()
-      .filter(player -> player.hasPermission("topserveur.admin"))
+      .filter(
+        player -> player.hasPermission(ADMIN_PERMISSION) || player.hasPermission(LEGACY_ADMIN_PERMISSION)
+      )
       .forEach(player -> player.sendMessage(ChatColor.YELLOW + message));
   }
 }

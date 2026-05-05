@@ -1,4 +1,4 @@
-package com.topserveur.minecraft.storage;
+package com.upserveur.minecraft.storage;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;

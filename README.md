@@ -1,10 +1,10 @@
-# topserveur-minecraft-plugin
+# upserveur-minecraft-plugin
 
-Plugin Minecraft (Paper / Spigot / Purpur) pour TopServeur : récompenses automatiques après vote.
+Plugin Minecraft (Paper / Spigot / Purpur) pour UpServeur : récompenses automatiques après vote.
 
 ## Fonctionnalités
 
-- Récupération automatique des votes via l’API TopServeur (`/api/public/v1/votes/last`)
+- Récupération automatique des votes via l’API UpServeur (`/api/public/v1/votes/last`)
 - Anti-doublon local (cache JSON persistant)
 - Récompense automatique si le joueur est connecté
 - Réclamation manuelle via `/vote claim`
@@ -13,10 +13,10 @@ Plugin Minecraft (Paper / Spigot / Purpur) pour TopServeur : récompenses automa
 
 ## Installation
 
-1. Télécharger `topserveur-minecraft-plugin-1.0.0.jar`.
+1. Télécharger `upserveur-minecraft-plugin-1.0.0.jar`.
 2. Placer le fichier dans le dossier `plugins/` de votre serveur.
 3. Démarrer le serveur.
-4. Configurer `plugins/TopServeurMinecraft/config.yml` :
+4. Configurer `plugins/UpServeurMinecraft/config.yml` :
    - `api.server-token`
    - `rewards.commands`
 5. Redémarrer le serveur.
@@ -33,7 +33,7 @@ Plugin Minecraft (Paper / Spigot / Purpur) pour TopServeur : récompenses automa
 mvn clean package
 ```
 
-Le JAR généré sera `target/topserveur-minecraft-plugin-1.0.0.jar`.
+Le JAR généré sera `target/upserveur-minecraft-plugin-1.0.0.jar`.
 
 ## Docs
 

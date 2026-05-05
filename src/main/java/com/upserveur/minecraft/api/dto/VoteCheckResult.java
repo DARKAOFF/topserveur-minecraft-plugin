@@ -1,4 +1,4 @@
-package com.topserveur.minecraft.api.dto;
+package com.upserveur.minecraft.api.dto;
 
 public final class VoteCheckResult {
   private final boolean voted;

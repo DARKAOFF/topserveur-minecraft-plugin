@@ -1,8 +1,8 @@
-package com.topserveur.minecraft.storage;
+package com.upserveur.minecraft.storage;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.topserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.config.PluginConfig;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;

@@ -1,7 +1,7 @@
-package com.topserveur.minecraft.commands;
+package com.upserveur.minecraft.commands;
 
-import com.topserveur.minecraft.config.PluginConfig;
-import com.topserveur.minecraft.services.RewardService;
+import com.upserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.services.RewardService;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -11,7 +11,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class VoteCommand implements CommandExecutor, TabExecutor {
-  private static final String MAIN_PERMISSION = "topserveur.vote";
+  private static final String MAIN_PERMISSION = "upserveur.vote";
+  private static final String LEGACY_PERMISSION = "topserveur.vote";
   private final PluginConfig config;
   private final RewardService rewardService;
 
@@ -27,7 +28,7 @@ public final class VoteCommand implements CommandExecutor, TabExecutor {
       return true;
     }
 
-    if (!sender.hasPermission(MAIN_PERMISSION)) {
+    if (!sender.hasPermission(MAIN_PERMISSION) && !sender.hasPermission(LEGACY_PERMISSION)) {
       sender.sendMessage("§cPermission refusée.");
       return true;
     }
@@ -38,13 +39,13 @@ public final class VoteCommand implements CommandExecutor, TabExecutor {
       return true;
     }
     if (args.length == 1 && args[0].equalsIgnoreCase("info")) {
-      sender.sendMessage("§6TopServeur - Informations vote");
+      sender.sendMessage("§6UpServeur - Informations vote");
       sender.sendMessage("§7Tu peux réclamer avec §6/vote claim§7 après avoir voté.");
       return true;
     }
 
     String voteUrl = config.formatVotePage(config.getVoteServerSlug());
-    sender.sendMessage("§6TopServeur - Commande de vote");
+    sender.sendMessage("§6UpServeur - Commande de vote");
     sender.sendMessage("§7Voter ton serveur ici: " + voteUrl);
     sender.sendMessage("§7Utilise §6/vote claim§7 pour réclamer une récompense en attente.");
     return true;
@@ -57,7 +58,10 @@ public final class VoteCommand implements CommandExecutor, TabExecutor {
     String alias,
     String[] args
   ) {
-    if (!(sender instanceof Player player) || !player.hasPermission(MAIN_PERMISSION)) {
+    if (
+      !(sender instanceof Player player) ||
+      (!player.hasPermission(MAIN_PERMISSION) && !player.hasPermission(LEGACY_PERMISSION))
+    ) {
       return List.of();
     }
     if (args.length <= 1) {

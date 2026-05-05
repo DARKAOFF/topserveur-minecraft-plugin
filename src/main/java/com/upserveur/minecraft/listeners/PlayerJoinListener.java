@@ -1,9 +1,9 @@
-package com.topserveur.minecraft.listeners;
+package com.upserveur.minecraft.listeners;
 
-import com.topserveur.minecraft.TopServeurPlugin;
-import com.topserveur.minecraft.config.PluginConfig;
-import com.topserveur.minecraft.services.RewardService;
-import com.topserveur.minecraft.storage.PluginStorage;
+import com.upserveur.minecraft.UpServeurPlugin;
+import com.upserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.services.RewardService;
+import com.upserveur.minecraft.storage.PluginStorage;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -12,13 +12,13 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 public final class PlayerJoinListener implements Listener {
-  private final TopServeurPlugin plugin;
+  private final UpServeurPlugin plugin;
   private final PluginConfig config;
   private final PluginStorage storage;
   private final RewardService rewardService;
 
   public PlayerJoinListener(
-    TopServeurPlugin plugin,
+    UpServeurPlugin plugin,
     PluginConfig config,
     PluginStorage storage,
     RewardService rewardService

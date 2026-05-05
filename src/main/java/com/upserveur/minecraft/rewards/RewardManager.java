@@ -1,6 +1,6 @@
-package com.topserveur.minecraft.rewards;
+package com.upserveur.minecraft.rewards;
 
-import com.topserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.config.PluginConfig;
 import java.util.List;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

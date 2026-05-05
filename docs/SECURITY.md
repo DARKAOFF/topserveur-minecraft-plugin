@@ -3,7 +3,7 @@
 ## Bonnes pratiques
 
 - Ne committez pas `config.yml` avec la valeur réelle de `api.server-token`.
-- Restreignez les permissions du plugin (op uniquement pour `topserveur.admin`).
+- Restreignez les permissions du plugin (op uniquement pour `upserveur.admin`).
 - Utilisez un nombre limité de commandes dans `rewards.commands`.
 - Gardez une stratégie de logs limitée si vous ne voulez pas exposer les détails.
 

@@ -1,13 +1,13 @@
-package com.topserveur.minecraft.api;
+package com.upserveur.minecraft.api;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.topserveur.minecraft.api.dto.VoteClaimResult;
-import com.topserveur.minecraft.api.dto.VoteCheckResult;
-import com.topserveur.minecraft.api.dto.VoteRecord;
-import com.topserveur.minecraft.config.PluginConfig;
+import com.upserveur.minecraft.api.dto.VoteClaimResult;
+import com.upserveur.minecraft.api.dto.VoteCheckResult;
+import com.upserveur.minecraft.api.dto.VoteRecord;
+import com.upserveur.minecraft.config.PluginConfig;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -21,12 +21,12 @@ import java.util.List;
 import java.util.logging.Logger;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class TopServeurApiClient {
-  private static final String USER_AGENT = "TopServeurMinecraft/1.0";
+public final class UpServeurApiClient {
+  private static final String USER_AGENT = "UpServeurMinecraft/1.0";
   private final JavaPlugin plugin;
   private final PluginConfig config;
 
-  public TopServeurApiClient(JavaPlugin plugin, PluginConfig config) {
+  public UpServeurApiClient(JavaPlugin plugin, PluginConfig config) {
     this.plugin = plugin;
     this.config = config;
   }
@@ -209,9 +209,9 @@ public final class TopServeurApiClient {
   private void log(String message) {
     Logger logger = plugin.getLogger();
     if (config.isVerboseLogging()) {
-      logger.info("[TopServeur][API] " + message);
+      logger.info("[UpServeur][API] " + message);
     } else {
-      logger.warning("[TopServeur][API] " + message);
+      logger.warning("[UpServeur][API] " + message);
     }
   }
 

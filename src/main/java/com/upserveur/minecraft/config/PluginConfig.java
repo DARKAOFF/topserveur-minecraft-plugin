@@ -1,9 +1,12 @@
-package com.topserveur.minecraft.config;
+package com.upserveur.minecraft.config;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -56,14 +59,15 @@ public final class PluginConfig {
   }
 
   public static PluginConfig load(JavaPlugin plugin) {
+    migrateLegacyConfig(plugin);
     plugin.saveDefaultConfig();
     plugin.reloadConfig();
     FileConfiguration config = plugin.getConfig();
     return new PluginConfig(
       plugin,
-      config.getString("api.base-url", "https://topserveur.fr"),
+      config.getString("api.base-url", "https://upserveur.fr"),
       config.getString("api.server-token", "CHANGE_ME"),
-      config.getString("links.vote", "https://topserveur.fr/vote/%slug%"),
+      config.getString("links.vote", "https://upserveur.fr/vote/%slug%"),
       config.getString("links.server-slug", ""),
       config.getBoolean("rewards.auto-redeem", true),
       Math.max(15, config.getInt("polling.interval-seconds", 45)),
@@ -138,12 +142,18 @@ public final class PluginConfig {
   }
 
   public File getStorageFile() {
-    return new File(this.plugin.getDataFolder(), "data.json");
+    File primary = new File(this.plugin.getDataFolder(), "data.json");
+    if (primary.exists()) {
+      return primary;
+    }
+
+    File legacy = new File(new File(this.plugin.getDataFolder().getParentFile(), "TopServeurMinecraft"), "data.json");
+    return legacy.exists() ? legacy : primary;
   }
 
   public String formatVotePage(String serverSlug) {
     if (votePageTemplate == null || votePageTemplate.isBlank()) {
-      return "https://topserveur.fr";
+      return "https://upserveur.fr";
     }
     String safeSlug = serverSlug != null && !serverSlug.isBlank()
       ? serverSlug
@@ -152,10 +162,37 @@ public final class PluginConfig {
   }
 
   public String getDebugLogPrefix() {
-    return "[TopServeur]";
+    return "[UpServeur]";
   }
 
   public boolean hasToken() {
     return serverToken != null && !serverToken.isBlank() && !"CHANGE_ME".equalsIgnoreCase(serverToken);
+  }
+
+  private static void migrateLegacyConfig(JavaPlugin plugin) {
+    File newConfig = new File(plugin.getDataFolder(), "config.yml");
+    if (newConfig.exists()) {
+      return;
+    }
+
+    File pluginsFolder = plugin.getDataFolder().getParentFile();
+    if (pluginsFolder == null) {
+      return;
+    }
+
+    File legacyConfig = new File(new File(pluginsFolder, "TopServeurMinecraft"), "config.yml");
+    if (!legacyConfig.exists()) {
+      return;
+    }
+
+    try {
+      Files.createDirectories(plugin.getDataFolder().toPath());
+      Files.copy(legacyConfig.toPath(), newConfig.toPath(), StandardCopyOption.REPLACE_EXISTING);
+      plugin.getLogger().info("Ancienne configuration TopServeur importee dans le dossier UpServeur.");
+    } catch (IOException exception) {
+      plugin.getLogger().warning(
+        "Impossible d'importer l'ancienne configuration TopServeur: " + exception.getMessage()
+      );
+    }
   }
 }

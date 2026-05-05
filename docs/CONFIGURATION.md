@@ -4,7 +4,7 @@ Le fichier `config.yml` est généré au premier démarrage du plugin.
 
 ## Variables utiles
 
-- `api.base-url` : base URL de l'API TopServeur.
+- `api.base-url` : base URL de l'API UpServeur.
 - `api.server-token` : **obligatoire**, identifiant du serveur.
 - `polling.interval-seconds` : fréquence de synchronisation des votes.
 - `polling.batch-size` : nombre de votes récupérés par appel.
@@ -29,10 +29,10 @@ Le fichier `config.yml` est généré au premier démarrage du plugin.
 
 ```yml
 api:
-  base-url: "https://topserveur.fr"
+  base-url: "https://upserveur.fr"
   server-token: "VOTRE_TOKEN"
 links:
-  vote: "https://topserveur.fr/vote/%slug%"
+  vote: "https://upserveur.fr/vote/%slug%"
   server-slug: "mon-serveur"
 
 rewards:
